@@ -172,7 +172,7 @@ async function updateGitHubNewsSummary(points, date) {
     try {
       const fileInfo = await tools.connector_github_app.get_file_contents({
         owner: 'alessandromontanari',
-        repo: 'once-in-the-ua',
+        repo: 'once-in-ukraine',
         path: 'data/news-summary.json',
         ref: 'main'
       });

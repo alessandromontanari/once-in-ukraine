@@ -181,7 +181,7 @@ async function updateGitHubNewsSummary(points) {
     try {
       const fileInfo = await tools.connector_github_app.get_file_contents({
         owner: 'alessandromontanari',
-        repo: 'once-in-the-ua',
+        repo: 'once-in-ukraine',
         path: 'data/news-summary.json',
         ref: 'main'
       });
@@ -198,7 +198,7 @@ async function updateGitHubNewsSummary(points) {
     // Update the file
     const result = await tools.connector_github_app.create_or_update_file({
       owner: 'alessandromontanari',
-      repo: 'once-in-the-ua',
+      repo: 'once-in-ukraine',
       path: 'data/news-summary.json',
       content: content,
       message: 'Automated: Update ISW news summary from Gmail',
