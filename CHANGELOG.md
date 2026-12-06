@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - enemy icons automatically added as SVG icons on the leaflet map
 - enemy icons, tanks and orcs fixed to polished SVG
 - add control scale and min level of zoom to Leaflet map
+- a few new SVG icons
 ---
 
 ## [0.1.0] - YYYY-MM-DD
