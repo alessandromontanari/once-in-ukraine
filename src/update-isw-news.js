@@ -112,43 +112,47 @@ function getMessageBody(message) {
  */
 function extractKeyPoints(content) {
   const points = [];
-  
   if (!content) return points;
-
-  const lines = content.split('\n').map(l => l.trim());
-  
-  for (const line of lines) {
-    // Skip empty lines
-    if (!line || line.length < 20) continue;
-    
-    // Skip headers, footers, disclaimers, links
-    const lowerLine = line.toLowerCase();
-    if (lowerLine.includes('unsubscribe') ||
-        lowerLine.includes('click here') ||
-        lowerLine.includes('view this email') ||
-        lowerLine.includes('forward to a friend') ||
-        lowerLine.includes('http') ||
-        lowerLine.includes('www.')) {
-      continue;
+  const text = String(content).replace(/\r/g, '');
+  const clean = (s) => s.trim().replace(/\s+/g, ' ');
+  const isJunk = (s) => {
+    const l = s.toLowerCase();
+    return l.includes('unsubscribe') || l.includes('click here') || l.includes('http') || l.includes('www.');
+  };
+  // ISW emails are formatted as one long line: use the sections as delimiters.
+  const grab = (segment) => {
+    const sentences = segment.split(/(?<=\.)\s+/);
+    for (const s of sentences) {
+      const c = clean(s);
+      if (!c || c.length < 30 || isJunk(c)) continue;
+      points.push(c);
+      if (points.length >= 10) return;
     }
-    
-    // Clean up bullet points and numbering
-    let cleanLine = line
-      .replace(/^•\s*/, '')
-      .replace(/^▪\s*/, '')
-      .replace(/^-\s*/, '')
-      .replace(/^\d+\.\s*/, '')
-      .replace(/^\s*[A-Za-z]\.\s*/, '')
-      .replace(/^\s*\u2022\s*/, '')  // Unicode bullet
-      .trim();
-    
-    if (cleanLine && cleanLine.length > 30) {
-      points.push(cleanLine);
-    }
-    
-    if (points.length >= 10) break; // Limit to 10 points
+  };
+  // Preferred: the KEY TAKEAWAYS section (crisp one-sentence points)
+  const ktStart = text.indexOf('KEY TAKEAWAYS');
+  const ktEnd = text.indexOf('CONTINUE READING');
+  if (ktStart !== -1 && ktEnd > ktStart) grab(text.slice(ktStart + 'KEY TAKEAWAYS'.length, ktEnd));
+  // Fallback: the TOPLINES section
+  if (points.length === 0) {
+    const tlStart = text.indexOf('TOPLINES');
+    const tlEnd = text.indexOf('READ THE FULL UPDATE');
+    if (tlStart !== -1 && tlEnd > tlStart) grab(text.slice(tlStart + 'TOPLINES'.length, tlEnd));
   }
-  
+  // Last fallback: original line-based extraction (multiline plaintext emails)
+  if (points.length === 0) {
+    for (const raw of text.split('\n')) {
+      const line = raw.trim();
+      if (!line || line.length < 20) continue;
+      const lower = line.toLowerCase();
+      if (lower.includes('unsubscribe') || lower.includes('click here') ||
+          lower.includes('view this email') || lower.includes('forward to a friend') ||
+          lower.includes('http') || lower.includes('www.')) continue;
+      const cleanLine = line.replace(/^[\u2022\u25AA-]\s*/, '').replace(/^\d+\.\s*/, '').trim();
+      if (cleanLine.length > 30) points.push(cleanLine);
+      if (points.length >= 10) break;
+    }
+  }
   return points;
 }
 
