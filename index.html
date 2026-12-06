@@ -81,33 +81,33 @@
                 await loadAndDisplayEnemyIcons();
                 
                 // Load ISW news summary
-                // await loadNewsSummary();
+                await loadNewsSummary();
             });
             
-            // // Function to load news summary from JSON
-            // async function loadNewsSummary() {
-            //     try {
-            //         const response = await fetch('./data/news-summary.json');
-            //         if (!response.ok) throw new Error('Failed to load news');
+            // Function to load news summary from JSON
+            async function loadNewsSummary() {
+                try {
+                    const response = await fetch('./data/news-summary.json');
+                    if (!response.ok) throw new Error('Failed to load news');
                     
-            //         const data = await response.json();
-            //         const newsDiv = document.getElementById('news-summary');
+                    const data = await response.json();
+                    const newsDiv = document.getElementById('news-summary');
                     
-            //         let html = '<h2>Latest ISW Assessment</h2>';
-            //         html += `<p><em>Last updated: ${new Date(data.last_updated).toLocaleString()}</em></p>`;
-            //         html += '<ul>';
-            //         data.points.forEach(point => {
-            //             html += `<li>${point}</li>`;
-            //         });
-            //         html += '</ul>';
+                    let html = '<h2>Latest ISW Assessment</h2>';
+                    html += `<p><em>Last updated: ${new Date(data.last_updated).toLocaleString()}</em></p>`;
+                    html += '<ul>';
+                    data.points.forEach(point => {
+                        html += `<li>${point}</li>`;
+                    });
+                    html += '</ul>';
                     
-            //         newsDiv.innerHTML = html;
-            //     } catch (error) {
-            //         console.error('Error loading news:', error);
-            //         document.getElementById('news-summary').innerHTML = 
-            //             '<p><em>ISW news currently unavailable.</em></p>';
-            //     }
-            // }
+                    newsDiv.innerHTML = html;
+                } catch (error) {
+                    console.error('Error loading news:', error);
+                    document.getElementById('news-summary').innerHTML = 
+                        '<p><em>ISW news currently unavailable.</em></p>';
+                }
+            }
         </script>
     </div>
 
