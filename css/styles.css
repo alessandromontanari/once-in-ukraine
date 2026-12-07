@@ -46,6 +46,18 @@ header h1 {
     line-height: 1.6;
 }
 
+#news-summary {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    background-color: #f0f0f0;
+    border-left: 4px solid #030303;
+}
+
+#news-summary li {
+    list-style-type: disc;
+    margin-top: 1.05rem;
+}
+
 /* Map container, on the right of the page */
 .map-container {
     width: 65%;
