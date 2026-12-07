@@ -20,10 +20,10 @@ document.addEventListener('DOMContentLoaded', function() {
         L.geoJSON(window.ukraineOblasts, {
             style: function() {
                 return {
-                    color: '#0057b8',       // Blue for Ukraine
+                    color: 'darkgreen',       // Blue for Ukraine
                     weight: 1,
                     fillOpacity: 0.1,
-                    fillColor: '#0057b8'
+                    fillColor: 'darkgreen'
                 };
             },
             onEachFeature: function(feature, layer) {
