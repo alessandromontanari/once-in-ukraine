@@ -105,8 +105,10 @@ def create_geodataframe(geo_list):
     polygon_gdf = raw_gdf[mask]
     
     filtered_gdf = polygon_gdf[polygon_gdf['name'].isin(['CADR and CALR', 'Occupied', 'Occupied Crimea'])].reset_index()
+    filtered_gdf_liberated = polygon_gdf[polygon_gdf['name'].isin(['Liberated', 'Liberated at 31.03 - 02.04', 'Liberated at 23.03', 'Liberated at 16.03-17.03', 'Liberated at 31.03', 'Liberated at 27.03-31.03'])].reset_index()
     
     merged_gdf = gpd.GeoSeries(filtered_gdf.union_all(), crs=4326)
+    merged_gdf_liberated = gpd.GeoSeries(filtered_gdf_liberated.union_all(), crs=4326)
     
     # Applying buffer to remove union artifacts
     eps = 0.000009
@@ -116,8 +118,13 @@ def create_geodataframe(geo_list):
         .buffer(eps, 1, join_style=JOIN_STYLE.mitre)
         .buffer(-eps, 1, join_style=JOIN_STYLE.mitre)
         )
+    deartifacted_gdf_liberated = (
+        merged_gdf_liberated
+        .buffer(eps, 1, join_style=JOIN_STYLE.mitre)
+        .buffer(-eps, 1, join_style=JOIN_STYLE.mitre)
+        )
     
-    return deartifacted_gdf
+    return deartifacted_gdf, deartifacted_gdf_liberated
 
 
 def save_to_js(gdf, output_dir, filename):
@@ -128,7 +135,10 @@ def save_to_js(gdf, output_dir, filename):
     # Create JS content
     js_content = f"// {filename}.js - Auto-generated from DeepState API\n"
     js_content += f"// {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n"
-    js_content += f"window.deepStateMap = {json.dumps(geojson, indent=2)};\n"
+    if filename.endswith("_liberated"):
+        js_content += f"window.deepStateMap_liberated = {json.dumps(geojson, indent=2)};\n"
+    else:
+        js_content += f"window.deepStateMap = {json.dumps(geojson, indent=2)};\n"
 
     # Write to file
     os.makedirs(output_dir, exist_ok=True)
@@ -164,7 +174,7 @@ def main():
     
     # Create GeoDataFrame
     logger.info("Creating GeoDataFrame...")
-    gdf = create_geodataframe(processed_data)
+    gdf, gdf_liberated = create_geodataframe(processed_data)
     
     # Export as GeoJSON
     output_path = os.path.join(OUTPUT_DIR, OUTPUT_FILENAME + ".geojson")
@@ -172,7 +182,8 @@ def main():
     gdf.to_file(output_path, driver="GeoJSON")
     # Export as JavaScript
     save_to_js(gdf, JS_DIR, OUTPUT_FILENAME)
-    
+    save_to_js(gdf_liberated, JS_DIR, OUTPUT_FILENAME + "_liberated")
+
     logger.info("Data update completed successfully.")
 
 if __name__ == "__main__":
