@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
         L.geoJSON(window.deepStateMap, {
             style: function() {
                 return {
-                    color: '#ee6b6e',       // Blue for Ukraine
+                    color: '#ee6b6e', // Red for invaded Ukraine
                     weight: 1,
                     fillOpacity: 0.4,
                     fillColor: '#ee6b6e'
