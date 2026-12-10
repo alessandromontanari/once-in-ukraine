@@ -1,5 +1,5 @@
 // deepstatemap_data_latest_liberated.js - Auto-generated from DeepState API
-// 2026-12-07 18:27:48
+// 2026-12-10 19:22:45
 
 window.deepStateMap_liberated = {
   "type": "FeatureCollection",
@@ -3766,8 +3766,12 @@ window.deepStateMap_liberated = {
                 48.0780814
               ],
               [
-                36.7754641,
-                48.0687027
+                36.7986937,
+                48.0752834
+              ],
+              [
+                36.7788973,
+                48.0617622
               ],
               [
                 36.7755074,

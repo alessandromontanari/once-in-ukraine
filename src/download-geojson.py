@@ -105,7 +105,7 @@ def create_geodataframe(geo_list):
     polygon_gdf = raw_gdf[mask]
     
     filtered_gdf = polygon_gdf[polygon_gdf['name'].isin(['CADR and CALR', 'Occupied', 'Occupied Crimea'])].reset_index()
-    filtered_gdf_liberated = polygon_gdf[polygon_gdf['name'].isin(['Liberated', 'Liberated at 31.03 - 02.04', 'Liberated at 23.03', 'Liberated at 16.03-17.03', 'Liberated at 31.03', 'Liberated at 27.03-31.03'])].reset_index()
+    filtered_gdf_liberated = polygon_gdf[polygon_gdf['name'].isin(['Liberated', 'Liberated at 31.03 - 02.04', 'Liberated at 23.03', 'Liberated at 16.03 -17.03', 'Liberated at 31.03', 'Liberated at 27.03-31.03'])].reset_index()
     
     merged_gdf = gpd.GeoSeries(filtered_gdf.union_all(), crs=4326)
     merged_gdf_liberated = gpd.GeoSeries(filtered_gdf_liberated.union_all(), crs=4326)
