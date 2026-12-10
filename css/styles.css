@@ -46,7 +46,7 @@ header h1 {
     line-height: 1.6;
 }
 
-#news-summary {
+#news-summary, #days-from-invasion-started {
     margin-top: 1rem;
     padding: 1.2rem;
     background-color: #f0f0f0;

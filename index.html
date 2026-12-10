@@ -28,6 +28,10 @@
                 <h2>Latest assessment from the Institute for the Study of War</h2>
                 <p>Loading news...</p>
             </div>
+            <div id="days-from-invasion-started">
+                <h2>Days since russia started its full-scale invasion</h2>
+                <p>Loading...</p>
+            </div>
         </div>
         <!-- Map div on the right -->
         <div class="map-container">
@@ -84,6 +88,9 @@
                 
                 // Load ISW news summary
                 await loadNewsSummary();
+
+                // Load days since invasion started
+                await loadDaysSinceStart();
             });
             
             // Function to load news summary from JSON
@@ -95,7 +102,7 @@
                     const data = await response.json();
                     const newsDiv = document.getElementById('news-summary');
                     
-                    let html = '<h2>Latest ISW Assessment</h2>';
+                    let html = '<h2>Latest assessment from the Institute for the Study of War</h2>';
                     html += `<p><em>Last updated: ${new Date(data.last_updated).toLocaleString()}</em></p>`;
                     html += '<ul>';
                     data.points.forEach(point => {
@@ -107,8 +114,27 @@
                 } catch (error) {
                     console.error('Error loading news:', error);
                     document.getElementById('news-summary').innerHTML = 
-                        '<p><em>ISW news currently unavailable.</em></p>';
+                        '<p><em>News from the Institute for the Study of War currently unavailable.</em></p>';
                 }
+            }
+
+            async function loadDaysSinceStart() {
+                try {
+                    const newsDiv = document.getElementById('days-from-invasion-started');
+                    const startDate = new Date('2022-02-24T00:00:00Z');
+                    const today = new Date();
+                    const days = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+
+                    let html = `<h3>${days} days since russia started its full-scale invasion</h3>`;
+                    
+                    newsDiv.innerHTML = html;
+
+                } catch (error) {
+                    console.error('Error calculating days:', error);
+                    document.getElementById('days-from-invasion-started').innerHTML = 
+                        '<p><em>Calculation error.</em></p>';
+                }
+                
             }
         </script>
     </div>
