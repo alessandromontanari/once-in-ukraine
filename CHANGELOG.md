@@ -43,6 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - add control scale and min level of zoom to Leaflet map
 - a few new SVG icons
 - better css box for news, and added liberated Ukraine shaded area
+- almost finished polishing SVG icons, removed Rust part, added first draft for the legend
 ---
 
 ## [0.1.0] - YYYY-MM-DD
