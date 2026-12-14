@@ -1,4 +1,4 @@
-# Once in the UA - Changelog
+# Once in Ukraine - Changelog
 
 All notable changes to this project will be documented in this file.
 
@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - a few new SVG icons
 - better css box for news, and added liberated Ukraine shaded area
 - almost finished polishing SVG icons, removed Rust part, added first draft for the legend
+- started adding page about kremlin lies
 ---
 
 ## [0.1.0] - YYYY-MM-DD
