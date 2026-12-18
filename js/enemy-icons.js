@@ -116,6 +116,27 @@ function createOrcSvg(size = 60, rotation = 0, flipX = false, flipY = false) {
 }
 
 /**
+ * Creates an SVG for an orc with a specified size, using the orcSketch template from ./js/orc-sketch.js.
+ * @param {number} size - The size of the SVG.
+ * @param {number} rotation - The rotation angle in degrees.
+ * @param {boolean} flipX - Whether to flip the SVG horizontally.
+ * @param {boolean} flipY - Whether to flip the SVG vertically.
+ * @returns {string} The SVG string.
+ */
+function createOrcMarinesSvg(size = 60, rotation = 0, flipX = false, flipY = false) {
+  const scaleX = flipX ? -1 : 1;
+  const scaleY = flipY ? -1 : 1;
+
+  return `
+    <svg width="${size}" height="${size}" viewBox="-5 0 120 120" 
+    xmlns="http://www.w3.org/2000/svg" 
+    style="transform: rotate(${rotation}deg) scale(${scaleX}, ${scaleY}); transform-origin: center;">
+      ${window.orcMarinesSketch}
+    </svg>
+  `;
+}
+
+/**
  * Creates an SVG for a tank with a specified size, using the tankSketch template from ./js/tank-sketch.js.
  * @param {number} size - The size of the SVG.
  * @param {number} rotation - The rotation angle in degrees.
@@ -151,6 +172,8 @@ function createIconSvg(iconType, size = 40, rotation = 0, flipX = false, flipY =
         return createTankSvg(size, rotation, flipX, flipY);
     } else if (iconType === 'infantry') {
         return createOrcSvg(size, rotation, flipX, flipY);
+    // } else if (iconType === 'marines') {
+    //     return createOrcMarinesSvg(size, rotation, flipX, flipY);
     } else {
       const path = svgPaths[iconType];
       if (!path) {
