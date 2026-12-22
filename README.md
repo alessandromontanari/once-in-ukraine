@@ -1,6 +1,6 @@
 # Once in Ukraine
 
-"Україна" (Ukraïna).
+"Україна" (Ukraïna). The website, under daily development, can be found at: [https://alessandromontanari.github.io/once-in-ukraine/](https://alessandromontanari.github.io/once-in-ukraine/).
 
 Слава Україні! Героям слава!
 
@@ -18,19 +18,3 @@ This was 1667 days since russia's full-scale invasion of Ukraine began.
 Or 4593 days since russia began occupying Crimea (factual start of the Russo-Ukrainian war)
 
 Ref: [https://day.alerts.in.ua/en.](https://day.alerts.in.ua/en.).
-
-## Roadmap
-
-<ol>
-  <li>Leaflet map:</li>
-    <ol>
-      <li>fix initial zoom, and fractional zoom; DONE</li>
-      <li>fix map container dimension; DONE</li>
-      <li>highlight Ukraine borders; DONE</li>
-      <li>find a way of highlighting occupied zones getting data from DeepState? DONE</li>
-    </ol>
-  <li>CSS in stylesheet DONE</li>
-  <li>Add tanks and orcs DONE</li>
-  <li>Make the invasion animation work</li>
-</ol> 
-
