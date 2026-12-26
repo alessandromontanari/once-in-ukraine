@@ -1,5 +1,5 @@
 // deepstatemap_data_latest.js - Auto-generated from DeepState API
-// 2026-12-25 04:31:52
+// 2026-12-26 04:29:45
 
 window.deepStateMap = {
   "type": "FeatureCollection",
